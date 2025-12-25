@@ -1,0 +1,13 @@
+services:
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: "${DB_NAME}"
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "${DB_PORT}:5432"
+    volumes:
+      - ./db/init/init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
+      - ./db/data:/var/lib/postgresql/data
+    # command: ["postgres", "-c", "log_statement=all"]
+    # shm_size: 1gb

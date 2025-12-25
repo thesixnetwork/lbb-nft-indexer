@@ -1,0 +1,50 @@
+enum EventType {
+  Approval
+  ApprovalForAll
+  EIP712DomainChanged
+  OwnershipTransferred
+  PermitForAllUsed
+  PermitUsed
+  Transfer
+  safeMintEvent
+
+  # Default type if unknow event
+  Unknown
+}
+
+type Event @entity {
+  id: ID!
+  blockNumber: Int! @index
+  timestamp: DateTime!
+  txHash: String! @index
+  from: String! @index
+  to: String @index
+  tokenId: Int! @index
+  operator: Boolean!
+  nft: NFT! @index
+  eventType: EventType!
+}
+
+type Transfer @entity {
+  id: ID!
+  blockNumber: Int! @index
+  timestamp: DateTime!
+  txHash: String! @index
+  from: String! @index
+  to: String! @index
+  tokenId: Int!@index
+  nft: NFT! @index
+}
+
+type NFT @entity {
+  id: ID!
+  contractAddress: String! @index
+  name: String!
+  symbol: String!
+  transfers: [Transfer!] @derivedFrom(field: "nft")
+  events: [Event!] @derivedFrom(field: "nft")
+}
+
+type Account @entity {
+  id: ID!
+}

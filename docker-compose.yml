@@ -1,0 +1,102 @@
+version: "3.8"
+
+services:
+  indexer:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: production
+    environment:
+      # Database configuration (external)
+      DB_NAME: ${DB_NAME:-squid}
+      DB_SCHEMA: ${DB_SCHEMA:-indexer}
+      DB_HOST: ${DB_HOST:-127.0.0.1}
+      DB_PORT: ${DB_PORT:-23798}
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASS: ${DB_PASS:-postgres}
+      DB_URL: postgres://${DB_USER:-postgres}:${DB_PASS:-postgres}@${DB_HOST:-127.0.0.1}:${DB_PORT:-23798}/${DB_NAME:-squid}?options=-c%20search_path=${DB_SCHEMA:-indexer}
+
+      TESTNET_RPC_HTTP: ${TESTNET_RPC_HTTP:-https://rpc-evm.fivenet.sixprotocol.net}
+      MAINNET_RPC_HTTP: ${MAINNET_RPC_HTTP:-https://sixnet-rpc-evm.sixprotocol.net}
+
+      # Indexer configuration
+      INDEXER_SCHEMA: indexer
+      STATE_SCHEMA: ${BSC_STATE_SCHEMA:-six_processor}
+
+      # GraphQL server
+      GRAPHQL_SERVER_PORT: ${GRAPHQL_SERVER_PORT:-4350}
+
+      # Node environment
+      NODE_ENV: ${NODE_ENV:-development}
+    network_mode: host
+    volumes:
+      - ./logs:/app/logs
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    profiles:
+      - indexer-one
+      - all
+    command: ["bun", "run", "start:index"]
+
+  # Database migration service
+  # migration:
+  #   build:
+  #     context: .
+  #     dockerfile: Dockerfile
+  #     target: production
+  #   environment:
+  #     # Database configuration (external)
+  #     DB_NAME: ${DB_NAME:-squid}
+  #     DB_SCHEMA: ${DB_SCHEMA:-indexer}
+  #     DB_HOST: ${DB_HOST:-127.0.0.1}
+  #     DB_PORT: ${DB_PORT:-23798}
+  #     DB_USER: ${DB_USER:-postgres}
+  #     DB_PASS: ${DB_PASS:-postgres}
+  #     DB_URL: postgres://${DB_USER:-postgres}:${DB_PASS:-postgres}@${DB_HOST:-127.0.0.1}:${DB_PORT:-23798}/${DB_NAME:-squid}?options=-c%20search_path=${DB_SCHEMA:-indexer}
+
+  #     # Node environment
+  #     NODE_ENV: ${NODE_ENV:-development}
+  #   network_mode: host
+  #   profiles:
+  #     - migration
+  #   command: ["bun", "run", "migrate:apply"]
+
+  # GraphQL API server (separate service)
+  graphql:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: production
+    environment:
+      # Database configuration (external)
+      DB_NAME: ${DB_NAME:-squid}
+      DB_SCHEMA: ${DB_SCHEMA:-indexer}
+      DB_HOST: ${DB_HOST:-127.0.0.1}
+      DB_PORT: ${DB_PORT:-23798}
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASS: ${DB_PASS:-postgres}
+      DB_URL: postgres://${DB_USER:-postgres}:${DB_PASS:-postgres}@${DB_HOST:-127.0.0.1}:${DB_PORT:-23798}/${DB_NAME:-squid}?options=-c%20search_path=${DB_SCHEMA:-indexer}
+
+      # GraphQL server
+      GRAPHQL_SERVER_PORT: ${GRAPHQL_SERVER_PORT:-4350}
+
+      # Node environment
+      NODE_ENV: ${NODE_ENV:-production}
+    network_mode: host
+    ports:
+      - "${GRAPHQL_API_PORT:-4350}:4350"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:4350/graphql"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    command: ["bun", "run", "start:graphql"]

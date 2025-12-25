@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "rootDir": "src",
+    "outDir": "lib",
+    "module": "commonjs",
+    "target": "es2020",
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"],
+      "@/abi": ["./src/abi/*"],
+      "@/model": ["./src/model/*"],
+      "@/pkg": ["./src/pkg/*"],
+      "@/handler": ["./src/handler/*"]
+    }
+  }
+}
