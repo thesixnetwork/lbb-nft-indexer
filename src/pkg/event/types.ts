@@ -46,7 +46,7 @@ export type NFTEvent = {
 
 export interface MetadataResponse {
   image: string;
-  attibutes: Array<Attribute>;
+  attributes: Array<Attribute>;
   // in fail case.
   // NOTE:: keep it and idk why this existed from api client
   statusCode?: string;

@@ -64,7 +64,12 @@ async function main(chain: SupportedChain): Promise<any> {
         }
 
         if (allTransferData.length > 0) {
-          await TransferStorage(ctx, allTransferData, nft ? nft : (nft = await getOrDecodeNFT(ctx, contractAddress)));
+          await TransferStorage(
+            ctx,
+            allTransferData,
+            nft ? nft : (nft = await getOrDecodeNFT(ctx, contractAddress)),
+            chainConfig
+          );
         }
 
         if (allOtherEventsData.length > 0) {

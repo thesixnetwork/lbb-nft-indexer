@@ -2,16 +2,14 @@ import { In } from "typeorm";
 import { Context, NFTEventData } from "../pkg/event/types";
 import { getOrRegister } from "./account";
 import { Account, NFTEvents } from "@/model/transformed";
-import { NFT, NFTAttribute } from "@/model/transformed";
+import { NFT } from "@/model/transformed";
 import { EventType } from "@/model/generated";
 import ChainConfig from "@/config";
-import { getMetadata } from "@/external/metadata";
 
 export async function EventStorage(
   ctx: Context,
   nftEventDataList: NFTEventData[],
   nft: NFT,
-  chainConfig: ChainConfig
 ): Promise<void> {
   console.log(
     `Processing ${nftEventDataList.length} Event in blocks ${ctx.blocks[0]?.header.height} - ${ctx.blocks[ctx.blocks.length - 1]?.header.height}`
@@ -81,15 +79,5 @@ export async function EventStorage(
 
   if (nftEventStore.length > 0) {
     await ctx.store.upsert(nftEventStore);
-  }
-
-  if (mintNFTEvent.length > 0 && chainConfig.fetchMetdadata()) {
-    let metadata: NFTAttribute[] = [];
-    for (const mint of mintNFTEvent) {
-      const metadata = await getMetadata(mint.tokenId, Number(mint.blockNumber), chainConfig);
-      if (metadata.data.statusCode) {
-        continue;
-      }
-    }
   }
 }

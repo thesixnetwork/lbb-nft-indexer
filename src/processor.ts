@@ -12,15 +12,7 @@ export async function Processor(chain: ChainConfig): Promise<EvmBatchProcessor> 
     const toIndexContract = Array.isArray(contractList) ? contractList : [contractList];
     console.log(`Setting up processor for contracts: ${toIndexContract.join(", ")}`);
 
-    const topics: string[] | undefined = [
-      certABI.events.Approval.topic,
-      certABI.events.ApprovalForAll.topic,
-      certABI.events.EIP712DomainChanged.topic,
-      certABI.events.OwnershipTransferred.topic,
-      certABI.events.PermitForAllUsed.topic,
-      certABI.events.PermitUsed.topic,
-      certABI.events.Transfer.topic,
-    ];
+    const topics: string[] | undefined = [...Object.values(certABI.events).map((event) => event.topic)];
 
     const unique_topic = [...new Set(topics)];
 

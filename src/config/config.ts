@@ -110,7 +110,7 @@ export const CONFIG: Record<SupportedChain, EndpointENV> = {
     RPC: process.env.TESTNET_RPC_HTTP || "https://rpc-evm.fivenet.sixprotocol.net",
     FROMBLOCK: 16518300,
     NFT_ADDRESS: "0xcb52CCaC298ce8529BdC76C7427dBBA6748D2a3B".toLowerCase(),
-    NFT_SCHEMA: "",
+    NFT_SCHEMA: "62406871.lbbv01",
     METADATA_API: "https://gen2-api.fivenet.sixprotocol.com/api/nft/metadata/",
     FETCH_METADATA: true,
   },
