@@ -1,8 +1,8 @@
 import * as certABI from "@/abi/cert";
-import { Context } from "../event/types";
+import { Context } from "../pkg/event/types";
 import { NFT } from "@/model/transformed";
 
-export async function fetNFT(ctx: Context, address: string): Promise<NFT> {
+export async function getOrDecodeNFT(ctx: Context, address: string): Promise<NFT> {
   try {
     let block = ctx.blocks[ctx.blocks.length - 1].header;
     let contract = new certABI.Contract(ctx, block, address);

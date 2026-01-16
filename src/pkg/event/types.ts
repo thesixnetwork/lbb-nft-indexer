@@ -43,3 +43,20 @@ export type NFTEvent = {
   transferEvent: TransferEventData | null;
   nftEventData: NFTEventData | null;
 };
+
+export interface MetadataResponse {
+  image: string;
+  attibutes: Array<Attribute>;
+  // in fail case.
+  // NOTE:: keep it and idk why this existed from api client
+  statusCode?: string;
+  data?: any;
+}
+
+export interface Attribute {
+  name: string;
+  status: string;
+  trait_type: string;
+  is_origin: boolean;
+  value: string;
+}

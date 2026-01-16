@@ -4,19 +4,10 @@ import * as certABI from "@/abi/cert";
 import { EventType } from "@/model/generated";
 import { NFTEvent } from "./types";
 
-export function CertificateEventFilter(
-  topic: string,
-  height: number,
-  _timestamp: number,
-  log: Log,
-): NFTEvent | null {
+export function CertificateEventFilter(topic: string, height: number, _timestamp: number, log: Log): NFTEvent | null {
   let result: NFTEvent;
 
-  const eventId = generateDeterministicTransferId(
-    height,
-    log.transaction?.hash || "0x",
-    log.logIndex || 0,
-  );
+  const eventId = generateDeterministicTransferId(height, log.transaction?.hash || "0x", log.logIndex || 0);
   const contractAddress = log.address.toLowerCase();
   const blockNumber = BigInt(height);
   const timestamp = new Date(_timestamp);
@@ -24,8 +15,7 @@ export function CertificateEventFilter(
   const signer = log.transaction?.from.toLowerCase();
 
   if (topic === certABI.events.Approval.topic) {
-    const approval: certABI.ApprovalEventArgs =
-      certABI.events.Approval.decode(log);
+    const approval: certABI.ApprovalEventArgs = certABI.events.Approval.decode(log);
     result = {
       nftEventData: {
         eventType: EventType.Approval,
@@ -44,8 +34,7 @@ export function CertificateEventFilter(
   }
 
   if (topic === certABI.events.ApprovalForAll.topic) {
-    const approval: certABI.ApprovalForAllEventArgs =
-      certABI.events.ApprovalForAll.decode(log);
+    const approval: certABI.ApprovalForAllEventArgs = certABI.events.ApprovalForAll.decode(log);
     result = {
       nftEventData: {
         eventType: EventType.ApprovalForAll,
@@ -82,8 +71,7 @@ export function CertificateEventFilter(
   }
 
   if (topic === certABI.events.OwnershipTransferred.topic) {
-    const ownershipTransfer: certABI.OwnershipTransferredEventArgs =
-      certABI.events.OwnershipTransferred.decode(log);
+    const ownershipTransfer: certABI.OwnershipTransferredEventArgs = certABI.events.OwnershipTransferred.decode(log);
     result = {
       nftEventData: {
         eventType: EventType.OwnershipTransferred,
@@ -102,8 +90,7 @@ export function CertificateEventFilter(
   }
 
   if (topic === certABI.events.PermitForAllUsed.topic) {
-    const permtForAll: certABI.PermitForAllUsedEventArgs =
-      certABI.events.PermitForAllUsed.decode(log);
+    const permtForAll: certABI.PermitForAllUsedEventArgs = certABI.events.PermitForAllUsed.decode(log);
     result = {
       nftEventData: {
         eventType: EventType.PermitForAllUsed,
@@ -123,8 +110,7 @@ export function CertificateEventFilter(
   }
 
   if (topic === certABI.events.PermitUsed.topic) {
-    const permit: certABI.PermitUsedEventArgs =
-      certABI.events.PermitUsed.decode(log);
+    const permit: certABI.PermitUsedEventArgs = certABI.events.PermitUsed.decode(log);
     result = {
       nftEventData: {
         eventType: EventType.PermitUsed,
@@ -144,8 +130,7 @@ export function CertificateEventFilter(
   }
 
   if (topic === certABI.events.Transfer.topic) {
-    const transfer: certABI.TransferEventArgs =
-      certABI.events.Transfer.decode(log);
+    const transfer: certABI.TransferEventArgs = certABI.events.Transfer.decode(log);
     result = {
       transferEvent: {
         from: transfer.from.toLowerCase(),
@@ -164,8 +149,7 @@ export function CertificateEventFilter(
   }
 
   if (topic === certABI.events.safeMintEvent.topic) {
-    const mint: certABI.SafeMintEventEventArgs =
-      certABI.events.safeMintEvent.decode(log);
+    const mint: certABI.SafeMintEventEventArgs = certABI.events.safeMintEvent.decode(log);
     result = {
       nftEventData: {
         eventType: EventType.safeMintEvent,

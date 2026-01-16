@@ -1,1 +1,1 @@
-export * from "./transformed"
+export * from "./transformed";

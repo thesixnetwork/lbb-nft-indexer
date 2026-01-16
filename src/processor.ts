@@ -1,31 +1,16 @@
-import {
-  EvmBatchProcessor,
-  Log as _Log,
-  Transaction as _Transaction,
-} from "@subsquid/evm-processor";
-import ChainConfig from "./config/config";
+import { EvmBatchProcessor, Log as _Log, Transaction as _Transaction } from "@subsquid/evm-processor";
+import ChainConfig from "./config";
 import * as certABI from "@/abi/cert";
 
-export async function Processor(
-  chain: ChainConfig,
-): Promise<EvmBatchProcessor> {
+export async function Processor(chain: ChainConfig): Promise<EvmBatchProcessor> {
   try {
     const contractList = chain.getContractList();
-    if (
-      !contractList ||
-      contractList.length < 1 ||
-      !chain.getRPC() ||
-      !chain.getFromBlock()
-    ) {
+    if (!contractList || contractList.length < 1 || !chain.getRPC() || !chain.getFromBlock()) {
       throw new Error(`Configuration for chain ${chain} is incomplete.`);
     }
 
-    const toIndexContract = Array.isArray(contractList)
-      ? contractList
-      : [contractList];
-    console.log(
-      `Setting up processor for contracts: ${toIndexContract.join(", ")}`,
-    );
+    const toIndexContract = Array.isArray(contractList) ? contractList : [contractList];
+    console.log(`Setting up processor for contracts: ${toIndexContract.join(", ")}`);
 
     const topics: string[] | undefined = [
       certABI.events.Approval.topic,

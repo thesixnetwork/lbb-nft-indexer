@@ -41,7 +41,7 @@ export class Transfer {
 
   @Index("IDX_transfer_tokenId")
   @Column({ name: "token_id", type: "numeric", nullable: false, transformer: bigintTransformer, default: "0" })
-  tokenId!: bigint
+  tokenId!: bigint;
 
   @Index("IDX_transfer_nft_contract")
   @ManyToOne(() => NFT, { nullable: true })
@@ -50,5 +50,4 @@ export class Transfer {
     foreignKeyConstraintName: "FK_transfer_nft_id",
   })
   nft!: NFT;
-
 }

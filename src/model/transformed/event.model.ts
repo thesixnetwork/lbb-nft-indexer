@@ -1,11 +1,4 @@
-import {
-  Entity,
-  PrimaryColumn,
-  Index,
-  Column,
-  JoinColumn,
-  ManyToOne,
-} from "typeorm";
+import { Entity, PrimaryColumn, Index, Column, JoinColumn, ManyToOne } from "typeorm";
 import { NFT } from "./nft.model";
 import { EventType } from "@/model/generated/_eventType";
 import { bigintTransformer } from "@/pkg/utils/transformers";

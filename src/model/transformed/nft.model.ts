@@ -1,6 +1,6 @@
 import { Entity, PrimaryColumn, Index, Column, OneToMany } from "typeorm";
 import { Transfer } from "./transfer.model";
-import {NFTEvents} from "./event.model"
+import { NFTEvents } from "./event.model";
 
 @Entity({ name: "nft" })
 export class NFT {
@@ -30,6 +30,6 @@ export class NFT {
   @OneToMany(() => Transfer, (e) => e.nft)
   transfers!: Transfer[];
 
-  @OneToMany(() => NFTEvents, e => e.nft)
-  events!: NFTEvents[]
+  @OneToMany(() => NFTEvents, (e) => e.nft)
+  events!: NFTEvents[];
 }

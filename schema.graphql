@@ -32,7 +32,7 @@ type Transfer @entity {
   txHash: String! @index
   from: String! @index
   to: String! @index
-  tokenId: Int!@index
+  tokenId: Int! @index
   nft: NFT! @index
 }
 
@@ -47,4 +47,16 @@ type NFT @entity {
 
 type Account @entity {
   id: ID!
+}
+
+type NFTAttribute @entity {
+  id: ID!
+  contractAddress: String! @index
+  status: String!
+  goldStandard: String!
+  weight: String!
+  certNumber: String! @index
+  customerId: String! @index
+  issueDate: String!
+  activeStatus: String!
 }
